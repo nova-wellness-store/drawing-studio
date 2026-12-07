@@ -1,10 +1,10 @@
 /* استوديو الرسم — service worker */
-var CACHE = 'studio-v2';
+var CACHE = 'studio-v3';
 var ASSETS = [
   './',
   './index.html',
   './styles.css?v=2',
-  './app.js?v=2',
+  './app.js?v=3',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

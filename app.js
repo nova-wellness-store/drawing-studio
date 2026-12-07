@@ -1399,6 +1399,18 @@
     };
   };
 
+
+  /* export self-check used by automated verification */
+  window.__studioExportCheck = function (transparent) {
+    var c = composite(!transparent);
+    var d = c.getContext('2d').getImageData(0, 0, 1, 1).data;
+    return new Promise(function (resolve) {
+      c.toBlob(function (b) {
+        resolve(JSON.stringify({ w: c.width, h: c.height, bytes: b ? b.size : 0, corner: [d[0], d[1], d[2], d[3]] }));
+      }, transparent ? 'image/png' : 'image/jpeg');
+    });
+  };
+
   /* ---------------- boot ---------------- */
   function boot() {
     setLayout();
