@@ -22,7 +22,7 @@
   var viewState = { scale: 1, rot: 0, panX: 0, panY: 0 };
 
   var PRESETS = {
-    pencil:  { label: 'رصاص',   size: 14,  opacity: 0.92, hardness: 0.80, spacing: 0.06, smoothing: 0.50, pressureSize: 0.8, jitter: 0.18 },
+    pencil:  { label: 'رصاص',   size: 14,  opacity: 0.92, hardness: 0.80, spacing: 0.06, smoothing: 0.50, pressureSize: 0.8, jitter: 0.06 },
     ink:     { label: 'حبر',    size: 18, opacity: 1.00, hardness: 1.00, spacing: 0.03, smoothing: 0.55, pressureSize: 1.0, jitter: 0 },
     soft:    { label: 'ناعمة',  size: 60, opacity: 0.90, hardness: 0.12, spacing: 0.08, smoothing: 0.40, pressureSize: 0.7, jitter: 0 },
     air:     { label: 'إيربرش', size: 110, opacity: 0.55, hardness: 0.03, spacing: 0.04, smoothing: 0.35, pressureSize: 0.5, jitter: 0, flow: 0.14 },
@@ -40,7 +40,7 @@
     spacing: 0.06,
     smoothing: 0.50,
     pressureSize: 0.8,
-    jitter: 0.18,
+    jitter: 0.06,
     flow: 1,
     bristles: 0,
     color: '#1b1d22'
@@ -348,12 +348,12 @@
     }
 
     if (brush.jitter) {
-      var n = Math.random() < 0.6 ? 1 : 2;
+      var n = Math.random() < 0.5 ? 1 : 2;
       for (var i = 0; i < n; i++) {
-        var jr = radius * (0.3 + Math.random() * 0.7);
+        var jr = radius * (0.55 + Math.random() * 0.35);
         var jx = x + (Math.random() - 0.5) * radius * brush.jitter * 2;
         var jy = y + (Math.random() - 0.5) * radius * brush.jitter * 2;
-        stampDot(ctx, jx, jy, jr * 0.5, alpha * 0.5, brush.hardness, brush.color, angle, squash, erase);
+        stampDot(ctx, jx, jy, jr, alpha * 0.28, brush.hardness, brush.color, angle, squash, erase);
       }
     }
 
@@ -461,6 +461,7 @@
   }
 
   canvasArea.addEventListener('pointerdown', function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest('.hud')) return;
     canvasArea.setPointerCapture && canvasArea.setPointerCapture(ev.pointerId);
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
 
