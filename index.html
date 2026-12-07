@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <div id="app">
@@ -63,7 +63,7 @@
 
       <section class="tab-body" data-body="brush">
         <div class="presets" id="presets"></div>
-        <label class="row"><span>الحجم</span><input type="range" id="size" min="1" max="200" step="1" value="12"><output id="sizeOut">12</output></label>
+        <label class="row"><span>الحجم</span><input type="range" id="size" min="1" max="200" step="1" value="14"><output id="sizeOut">14</output></label>
         <label class="row"><span>الشفافية</span><input type="range" id="opacity" min="1" max="100" step="1" value="100"><output id="opacityOut">100</output></label>
         <label class="row"><span>الصلابة</span><input type="range" id="hardness" min="0" max="100" step="1" value="85"><output id="hardnessOut">85</output></label>
         <label class="row"><span>التباعد</span><input type="range" id="spacing" min="1" max="100" step="1" value="6"><output id="spacingOut">6</output></label>
@@ -79,7 +79,7 @@
         <label class="row"><span>تدرج</span><input type="range" id="hue" min="0" max="360" step="1" value="0" class="hue-slider"></label>
         <div class="color-row">
           <span class="swatch-current" id="currentSwatch"></span>
-          <input type="text" id="hexInput" class="hex" value="#e8e8ea" spellcheck="false">
+          <input type="text" id="hexInput" class="hex" value="#1b1d22" spellcheck="false">
           <button type="button" class="mini" id="btnEyedrop" title="قطارة">💧</button>
         </div>
         <div class="section-lbl">محفوظة</div>
@@ -145,6 +145,6 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

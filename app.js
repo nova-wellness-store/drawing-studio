@@ -22,19 +22,19 @@
   var viewState = { scale: 1, rot: 0, panX: 0, panY: 0 };
 
   var PRESETS = {
-    pencil:  { label: 'رصاص',   size: 6,  opacity: 0.92, hardness: 0.80, spacing: 0.06, smoothing: 0.50, pressureSize: 0.8, jitter: 0.18 },
-    ink:     { label: 'حبر',    size: 10, opacity: 1.00, hardness: 1.00, spacing: 0.03, smoothing: 0.55, pressureSize: 1.0, jitter: 0 },
-    soft:    { label: 'ناعمة',  size: 40, opacity: 0.90, hardness: 0.12, spacing: 0.08, smoothing: 0.40, pressureSize: 0.7, jitter: 0 },
-    air:     { label: 'إيربرش', size: 70, opacity: 0.55, hardness: 0.03, spacing: 0.04, smoothing: 0.35, pressureSize: 0.5, jitter: 0, flow: 0.14 },
-    bristle: { label: 'زيتية',  size: 26, opacity: 0.95, hardness: 0.65, spacing: 0.09, smoothing: 0.45, pressureSize: 0.8, jitter: 0.55, bristles: 5 },
-    marker:  { label: 'ماركر',  size: 22, opacity: 0.45, hardness: 0.90, spacing: 0.05, smoothing: 0.50, pressureSize: 0.2, jitter: 0 },
-    water:   { label: 'مائية',  size: 34, opacity: 0.28, hardness: 0.25, spacing: 0.12, smoothing: 0.60, pressureSize: 0.6, jitter: 0.35 },
-    tech:    { label: 'راسم',   size: 3,  opacity: 1.00, hardness: 1.00, spacing: 0.02, smoothing: 0.70, pressureSize: 0 }
+    pencil:  { label: 'رصاص',   size: 14,  opacity: 0.92, hardness: 0.80, spacing: 0.06, smoothing: 0.50, pressureSize: 0.8, jitter: 0.18 },
+    ink:     { label: 'حبر',    size: 18, opacity: 1.00, hardness: 1.00, spacing: 0.03, smoothing: 0.55, pressureSize: 1.0, jitter: 0 },
+    soft:    { label: 'ناعمة',  size: 60, opacity: 0.90, hardness: 0.12, spacing: 0.08, smoothing: 0.40, pressureSize: 0.7, jitter: 0 },
+    air:     { label: 'إيربرش', size: 110, opacity: 0.55, hardness: 0.03, spacing: 0.04, smoothing: 0.35, pressureSize: 0.5, jitter: 0, flow: 0.14 },
+    bristle: { label: 'زيتية',  size: 40, opacity: 0.95, hardness: 0.65, spacing: 0.09, smoothing: 0.45, pressureSize: 0.8, jitter: 0.55, bristles: 5 },
+    marker:  { label: 'ماركر',  size: 34, opacity: 0.45, hardness: 0.90, spacing: 0.05, smoothing: 0.50, pressureSize: 0.2, jitter: 0 },
+    water:   { label: 'مائية',  size: 52, opacity: 0.28, hardness: 0.25, spacing: 0.12, smoothing: 0.60, pressureSize: 0.6, jitter: 0.35 },
+    tech:    { label: 'راسم',   size: 7,  opacity: 1.00, hardness: 1.00, spacing: 0.02, smoothing: 0.70, pressureSize: 0 }
   };
 
   var brush = {
     preset: 'pencil',
-    size: 6,
+    size: 14,
     opacity: 0.92,
     hardness: 0.80,
     spacing: 0.06,
@@ -43,7 +43,7 @@
     jitter: 0.18,
     flow: 1,
     bristles: 0,
-    color: '#e9eaee'
+    color: '#1b1d22'
   };
   var tool = 'brush';
 
@@ -731,7 +731,7 @@
   var recentEl = document.getElementById('recentSwatches');
 
   var colorState = { h: 220, s: 0.04, v: 0.92 };
-  var savedColors = loadLS('studio.swatches', ['#e9eaee', '#ff6b6b', '#ffb84d', '#4dd07a', '#5b8cff', '#b06bff', '#2a2f3a', '#ffffff']);
+  var savedColors = loadLS('studio.swatches', ['#1b1d22', '#ff6b6b', '#ffb84d', '#4dd07a', '#5b8cff', '#b06bff', '#2a2f3a', '#ffffff']);
   var recentColors = loadLS('studio.recent', []);
 
   function loadLS(key, fallback) {
@@ -1403,7 +1403,7 @@
   function boot() {
     setLayout();
     applyPreset('pencil');
-    setColor('#e9eaee', false);
+    setColor('#1b1d22', false);
     renderSwatches();
     showTab('brush', false);
 
