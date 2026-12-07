@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>استوديو الرسم</title>
+<meta name="description" content="استوديو رسم احترافي: طبقات، فرش متقدمة، تكبير وتحريك، تصدير PNG وJPG.">
+<meta name="theme-color" content="#14161b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="استوديو الرسم">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <header class="bar">
+    <button type="button" id="btnMenu" class="ibtn" title="القائمة" aria-label="القائمة">☰</button>
+    <div class="doc-title" id="docTitle">لوحة جديدة</div>
+    <div class="bar-actions">
+      <button type="button" id="btnUndo" class="ibtn" title="تراجع" aria-label="تراجع">↶</button>
+      <button type="button" id="btnRedo" class="ibtn" title="إعادة" aria-label="إعادة">↷</button>
+      <button type="button" id="btnExport" class="ibtn wide" title="تصدير">تصدير</button>
+      <button type="button" id="btnInstall" class="ibtn wide accent hidden" title="تثبيت">تثبيت</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <aside class="rail" aria-label="الأدوات">
+      <button type="button" class="tool active" data-tool="brush" title="فرشاة"><span class="ti">🖌</span><span class="tl">فرشاة</span></button>
+      <button type="button" class="tool" data-tool="eraser" title="ممحاة"><span class="ti">⌫</span><span class="tl">ممحاة</span></button>
+      <button type="button" class="tool" data-tool="eyedropper" title="قطارة"><span class="ti">💧</span><span class="tl">قطارة</span></button>
+      <button type="button" class="tool" data-tool="pan" title="تحريك"><span class="ti">✋</span><span class="tl">تحريك</span></button>
+      <span class="rail-sep" aria-hidden="true"></span>
+      <button type="button" class="tool" id="btnRef" title="صورة مرجعية"><span class="ti">🖼</span><span class="tl">مرجع</span></button>
+      <button type="button" class="tool" id="btnNew" title="لوحة جديدة"><span class="ti">＋</span><span class="tl">جديدة</span></button>
+    </aside>
+
+    <div class="canvas-area" id="canvasArea">
+      <canvas id="view"></canvas>
+      <div class="hud">
+        <button type="button" class="hbtn" id="btnZoomOut" aria-label="تصغير">−</button>
+        <span class="zoom-label" id="zoomLabel">100%</span>
+        <button type="button" class="hbtn" id="btnZoomIn" aria-label="تكبير">+</button>
+        <button type="button" class="hbtn" id="btnFit" aria-label="ملاءمة الشاشة">ملاءمة</button>
+        <button type="button" class="hbtn" id="btnRotReset" aria-label="إلغاء الدوران">⟲</button>
+      </div>
+      <div class="brush-cursor" id="brushCursor" aria-hidden="true"></div>
+    </div>
+
+    <aside class="panel" id="panel">
+      <div class="panel-tabs" role="tablist">
+        <button type="button" class="ptab active" data-tab="brush">الفرشاة</button>
+        <button type="button" class="ptab" data-tab="color">الألوان</button>
+        <button type="button" class="ptab" data-tab="layers">الطبقات</button>
+        <button type="button" class="ptab close-tab" id="btnClosePanel" aria-label="إغلاق">✕</button>
+      </div>
+
+      <section class="tab-body" data-body="brush">
+        <div class="presets" id="presets"></div>
+        <label class="row"><span>الحجم</span><input type="range" id="size" min="1" max="200" step="1" value="12"><output id="sizeOut">12</output></label>
+        <label class="row"><span>الشفافية</span><input type="range" id="opacity" min="1" max="100" step="1" value="100"><output id="opacityOut">100</output></label>
+        <label class="row"><span>الصلابة</span><input type="range" id="hardness" min="0" max="100" step="1" value="85"><output id="hardnessOut">85</output></label>
+        <label class="row"><span>التباعد</span><input type="range" id="spacing" min="1" max="100" step="1" value="6"><output id="spacingOut">6</output></label>
+        <label class="row"><span>التنعيم</span><input type="range" id="smoothing" min="0" max="95" step="1" value="45"><output id="smoothingOut">45</output></label>
+        <div class="hint">يدعم ضغط القلم وميله لو الجهاز بيدعمهم.</div>
+      </section>
+
+      <section class="tab-body hidden" data-body="color">
+        <div class="sv-wrap">
+          <canvas id="svCanvas" width="240" height="160"></canvas>
+          <div class="sv-cursor" id="svCursor"></div>
+        </div>
+        <label class="row"><span>تدرج</span><input type="range" id="hue" min="0" max="360" step="1" value="0" class="hue-slider"></label>
+        <div class="color-row">
+          <span class="swatch-current" id="currentSwatch"></span>
+          <input type="text" id="hexInput" class="hex" value="#e8e8ea" spellcheck="false">
+          <button type="button" class="mini" id="btnEyedrop" title="قطارة">💧</button>
+        </div>
+        <div class="section-lbl">محفوظة</div>
+        <div class="swatches" id="savedSwatches"></div>
+        <div class="section-lbl">حديثة</div>
+        <div class="swatches" id="recentSwatches"></div>
+        <button type="button" class="wide-btn" id="btnSaveSwatch">+ احفظ اللون الحالي</button>
+      </section>
+
+      <section class="tab-body hidden" data-body="layers">
+        <div class="layer-actions">
+          <button type="button" class="mini" id="btnLayerAdd" title="طبقة جديدة">＋</button>
+          <button type="button" class="mini" id="btnLayerDup" title="نسخ الطبقة">⧉</button>
+          <button type="button" class="mini" id="btnLayerUp" title="لأعلى">↑</button>
+          <button type="button" class="mini" id="btnLayerDown" title="لأسفل">↓</button>
+          <button type="button" class="mini danger" id="btnLayerDel" title="حذف الطبقة">🗑</button>
+        </div>
+        <div class="layer-props">
+          <label class="row"><span>شفافية</span><input type="range" id="layerOpacity" min="0" max="100" step="1" value="100"><output id="layerOpacityOut">100</output></label>
+          <label class="row"><span>الدمج</span>
+            <select id="layerBlend">
+              <option value="normal">عادي</option>
+              <option value="multiply">Multiply</option>
+              <option value="screen">Screen</option>
+              <option value="overlay">Overlay</option>
+              <option value="darken">Darken</option>
+              <option value="lighten">Lighten</option>
+              <option value="color-dodge">Color Dodge</option>
+              <option value="color-burn">Color Burn</option>
+              <option value="hard-light">Hard Light</option>
+              <option value="soft-light">Soft Light</option>
+              <option value="difference">Difference</option>
+              <option value="exclusion">Exclusion</option>
+              <option value="hue">Hue</option>
+              <option value="saturation">Saturation</option>
+              <option value="color">Color</option>
+              <option value="luminosity">Luminosity</option>
+            </select>
+          </label>
+        </div>
+        <div class="layers" id="layersList"></div>
+      </section>
+    </aside>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button type="button" data-tab="brush" class="active">الفرشاة</button>
+    <button type="button" data-tab="color">الألوان</button>
+    <button type="button" data-tab="layers">الطبقات</button>
+  </nav>
+</div>
+
+<input type="file" id="refInput" accept="image/*" class="hidden">
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2 id="modalTitle">القائمة</h2>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+    <button type="button" id="modalClose" class="mbtn ghost">إغلاق</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
